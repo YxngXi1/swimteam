@@ -30,10 +30,6 @@ export default function HomePage() {
             Coach / Admin Portal
           </Link>
         </div>
-
-        <p className="text-[11px] text-slate-400 text-center mt-1">
-          Optimized for iPhone — simple, fast, and tap-friendly.
-        </p>
       </div>
     </main>
   );

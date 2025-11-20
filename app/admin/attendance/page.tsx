@@ -19,6 +19,12 @@ export default function AdminAttendancePage() {
   const [loading, setLoading] = useState(false);
   const [addingDate, setAddingDate] = useState(false);
 
+  // auth (client-side only, not persisted)
+  const [authed, setAuthed] = useState(false);
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loggingIn, setLoggingIn] = useState(false);
+
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   // Map: swimmerId -> record for selectedDate (kept for compatibility)
@@ -71,13 +77,19 @@ export default function AdminAttendancePage() {
     return () => clearTimeout(t);
   }, [dates.length]);
 
+  // load initial data only after client auth
   useEffect(() => {
+    if (!authed) return;
     const load = async () => {
       setLoading(true);
       try {
         const res = await fetch('/api/admin/attendance/initial', {
           cache: 'no-store',
         });
+        if (!res.ok) {
+          console.error('failed to load initial', await res.text());
+          return;
+        }
         const data = await res.json();
         setSwimmers(data.swimmers);
         setAttendance(data.attendance);
@@ -87,7 +99,28 @@ export default function AdminAttendancePage() {
     };
 
     load().catch(console.error);
-  }, []);
+  }, [authed]);
+
+  const handleLogin = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    setLoginError(null);
+
+    const EXPECTED = (process.env.NEXT_PUBLIC_ADMIN_PASSWORD as string) ?? 'admin';
+
+    setLoggingIn(true);
+    try {
+      if (password === EXPECTED) {
+        setAuthed(true);
+        setPassword('');
+        setLoginError(null);
+      } else {
+        setLoginError('Invalid password');
+        setAuthed(false);
+      }
+    } finally {
+      setLoggingIn(false);
+    }
+  };
 
   const handleAddDate = async () => {
     if (!selectedDate) return;
@@ -157,8 +190,39 @@ export default function AdminAttendancePage() {
     });
   };
 
+  if (!authed) {
+    return (
+      <main className="min-h-screen bg-gradient-to-b from-[#071833] to-[#2356d6] flex items-center justify-center px-4 py-8 w-screen">
+        <div className="w-full max-w-md bg-white rounded-3xl shadow-xl px-6 py-6 ring-1 ring-slate-100">
+          <h2 className="text-lg font-bold mb-3 text-slate-900">Admin Login</h2>
+          <form onSubmit={handleLogin} className="space-y-3">
+            <label className="block text-sm text-slate-700">
+              Password
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="mt-1 block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#2356d6] focus:border-transparent transition"
+              />
+            </label>
+            {loginError && <p className="text-rose-600 text-sm">{loginError}</p>}
+            <div className="flex items-center justify-between">
+              <button
+                type="submit"
+                disabled={loggingIn}
+                className="rounded-xl bg-[#2356d6] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-[#1d47b3] disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98] transition"
+              >
+                {loggingIn ? 'Signing in…' : 'Sign in'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </main>
+    );
+  }
+
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#071833] to-[#2356d6] flex items-center justify-center px-4 py-8">
+    <main className="w-screen min-h-screen bg-gradient-to-b from-[#071833] to-[#2356d6] flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-md sm:max-w-3xl bg-white/95 rounded-3xl shadow-xl px-4 sm:px-6 py-5 sm:py-6">
         <header className="mb-5 text-center sm:text-left">
           <p className="text-[11px] font-semibold tracking-[0.25em] text-[#2356d6]/80 uppercase">

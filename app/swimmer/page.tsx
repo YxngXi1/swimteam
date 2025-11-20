@@ -50,7 +50,7 @@ export default function SwimmerPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0b1f3b] to-[#4169E1] flex flex-col items-center justify-center px-4 py-8">
+    <main className="w-screen min-h-screen bg-gradient-to-b from-[#0b1f3b] to-[#4169E1] flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-md bg-white/95 rounded-3xl shadow-xl px-5 py-6">
         {/* Top area: title + description */}
         <h1 className="text-xl font-bold text-center text-slate-900 mb-1">
@@ -112,9 +112,9 @@ export default function SwimmerPage() {
                     <span
                       className={[
                         "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
-                        rec.status === "Present"
+                        rec.status === "P"
                           ? "bg-emerald-50 text-emerald-700 border border-emerald-100"
-                          : rec.status === "Excused"
+                          : rec.status === "E"
                           ? "bg-amber-50 text-amber-700 border border-amber-100"
                           : "bg-rose-50 text-rose-700 border border-rose-100",
                       ].join(" ")}
