@@ -64,13 +64,13 @@ export default function SwimmerPage() {
           onSubmit={handleSubmit}
           className="flex flex-col items-stretch gap-3 mb-4"
         >
-          <input
-            type="text"
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            placeholder="e.g. Alex Chen"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#4169E1] focus:border-transparent transition"
-          />
+        <input
+        type="text"
+        value={nameInput}
+        onChange={(e) => setNameInput(e.target.value)}
+        placeholder="e.g. Alex Chen"
+        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:ring-2 focus:ring-[#4169E1] focus:border-transparent transition"
+        />
           <button
             type="submit"
             disabled={loading || !nameInput.trim()}
@@ -126,13 +126,6 @@ export default function SwimmerPage() {
               </ul>
             )}
           </section>
-        )}
-
-        {!data && !error && (
-          <p className="mt-2 text-[11px] text-center text-slate-400">
-            Pro tip: make sure you spell your name the same way your coach
-            entered it.
-          </p>
         )}
       </div>
     </main>

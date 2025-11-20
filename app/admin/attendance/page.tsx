@@ -194,7 +194,7 @@ export default function AdminAttendancePage() {
     return (
       <main className="min-h-screen bg-gradient-to-b from-[#071833] to-[#2356d6] flex items-center justify-center px-4 py-8 w-screen">
         <div className="w-full max-w-md bg-white rounded-3xl shadow-xl px-6 py-6 ring-1 ring-slate-100">
-          <h2 className="text-lg font-bold mb-3 text-slate-900">Admin Login</h2>
+          <h2 className="text-lg font-bold mb-3 text-slate-900">Captain / Coach Login</h2>
           <form onSubmit={handleLogin} className="space-y-3">
             <label className="block text-sm text-slate-700">
               Password
@@ -229,7 +229,7 @@ export default function AdminAttendancePage() {
             Coach Dashboard
           </p>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-            Attendance Tracker – Admin
+            Attendance Tracker – Captain View
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Select a date and tap each swimmer to cycle their status.
@@ -244,7 +244,7 @@ export default function AdminAttendancePage() {
               type="date"
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#2356d6] focus:border-transparent transition"
+              className="rounded-xl border border-slate-200 bg-slate-50 text-slate-900 px-3 py-2 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#2356d6] focus:border-transparent transition"
             />
           </label>
 

@@ -70,7 +70,7 @@ export default function AdminSwimmersPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0b1f3b] to-[#4169E1] flex flex-col items-center justify-center px-4 py-8">
+    <main className="w-screen min-h-screen bg-gradient-to-b from-[#0b1f3b] to-[#4169E1] flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-md bg-white/95 rounded-3xl shadow-xl px-5 py-6">
         <header className="text-center mb-5 space-y-1">
           <p className="text-xs font-semibold tracking-[0.25em] text-[#4169E1]/80 uppercase">
@@ -90,11 +90,11 @@ export default function AdminSwimmersPage() {
               New swimmer name
             </span>
             <input
-              type="text"
-              value={nameInput}
-              onChange={(e) => setNameInput(e.target.value)}
-              placeholder="e.g. Alex Chen"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-[#4169E1] focus:border-transparent transition"
+                type="text"
+                value={nameInput}
+                onChange={(e) => setNameInput(e.target.value)}
+                placeholder="e.g. Alex Chen"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:ring-2 focus:ring-[#4169E1] focus:border-transparent transition"
             />
           </label>
           <button

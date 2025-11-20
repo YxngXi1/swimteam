@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#0b1f3b] to-[#4169E1] flex items-center justify-center px-4 py-10">
+    <main className="w-screen min-h-screen bg-gradient-to-b from-[#0b1f3b] to-[#4169E1] flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-md bg-white/95 rounded-3xl shadow-xl px-6 py-8 flex flex-col items-center gap-6">
         <header className="text-center space-y-2">
           <p className="text-xs font-semibold tracking-[0.25em] text-[#4169E1]/80 uppercase">
@@ -27,7 +27,7 @@ export default function HomePage() {
             href="/admin/attendance"
             className="w-full inline-flex items-center justify-center rounded-xl border border-[#4169E1]/60 px-4 py-3 text-sm font-semibold text-[#4169E1] bg-white hover:bg-[#4169E1]/5 active:scale-[0.98] transition"
           >
-            Coach / Admin Portal
+            Coach / Captain Portal
           </Link>
         </div>
       </div>
